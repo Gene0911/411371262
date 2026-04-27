@@ -1,0 +1,311 @@
+/* 1. 大自然風格色調變數 */
+:root {
+    --bg-color: #F2E8CF;      /* 暖米色背景 */
+    --text-color: #333333;    /* 深炭灰（比純黑柔和） */
+    --primary-color: #386641; /* 森林綠 */
+    --secondary-color: #6A994E; /* 嫩草綠 */
+    --accent-color: #BC4749;  /* 土紅褐色 */
+    --section-bg: #EAE2B7;    /* 淺苔蘚色區塊 */
+    --font-main: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.8; /* 稍微增加行高提高可讀性 */
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+.container {
+    max-width: 900px; /* 稍微縮小寬度，讓文字行長更適合閱讀 */
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* 2. 導覽列 (自然風格) */
+.navbar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(242, 232, 207, 0.85); /* 匹配背景色 */
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* 3. Hero Section */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: #555;
+    max-width: 550px;
+    margin: 0 auto 3rem;
+}
+
+.hero-btns {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.btn {
+    padding: 0.9rem 2.2rem;
+    text-decoration: none;
+    border-radius: 50px; /* 改為全圓角，增加自然柔和感 */
+    font-weight: 600;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: #F2E8CF;
+}
+
+.btn-secondary {
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(56, 102, 65, 0.2);
+}
+
+/* 4. 通用 Section 樣式 */
+section {
+    padding: 120px 0;
+}
+
+.section-title {
+    font-size: 2.2rem;
+    margin-bottom: 4rem;
+    text-align: center;
+    position: relative;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--secondary-color);
+    margin: 15px auto 0;
+}
+
+/* 5. About & Contact */
+.about-section {
+    background-color: #EAE2B7; /* 淺草色區塊 */
+    border-radius: 40px 40px 0 0; /* 頂部圓角 */
+}
+
+.about-content {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    text-align: justify;
+}
+
+.about-content p {
+    margin-bottom: 1.5rem;
+}
+
+.contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+}
+
+.contact-item {
+    text-decoration: none;
+    color: var(--accent-color);
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.contact-item:hover {
+    color: var(--primary-color);
+}
+
+.footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    font-size: 0.85rem;
+    color: #777;
+    background-color: var(--bg-color);
+}
+
+/* 6. 響應式設計 */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .hero-btns { flex-direction: column; align-items: center; }
+    .btn { width: 100%; text-align: center; }
+    .contact-links { flex-direction: column; align-items: center; gap: 2rem; }
+}
+/* 導覽列優化 */
+.navbar {
+    height: 70px;
+    display: flex;
+    align-items: center;
+    position: fixed; /* 固定在頂部 */
+    width: 100%;
+    top: 0;
+    background: rgba(242, 232, 207, 0.9); /* 半透明米色 */
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(56, 102, 65, 0.1);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem; /* 電腦版間距 */
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+/* --- 共通卡片樣式 --- */
+.projects-grid, .courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* --- Skills 樣式 --- */
+.skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+.skill-category h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 0.5rem;
+}
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.skill-tag {
+    background: #EAE2B7;
+    color: var(--primary-color);
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* --- Projects 卡片樣式 --- */
+.project-card {
+    background: #FFF;
+    padding: 2rem;
+    border-radius: 20px;
+    border: 1px solid rgba(56, 102, 65, 0.1);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+.project-status { font-size: 0.75rem; color: var(--accent-color); font-weight: 700; margin-bottom: 0.5rem; }
+.project-title { color: var(--primary-color); margin-bottom: 0.5rem; }
+.project-tagline { font-weight: 600; font-size: 0.95rem; margin-bottom: 1rem; }
+.project-desc { font-size: 0.9rem; color: #666; margin-bottom: 1.5rem; flex-grow: 1; }
+.project-tech { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.5rem; }
+.tech-tag { font-size: 0.75rem; background: #f0f0f0; padding: 2px 8px; border-radius: 4px; }
+.project-links a { font-size: 0.85rem; color: var(--primary-color); margin-right: 1rem; text-decoration: none; font-weight: 700; }
+
+/* --- Courses 卡片樣式 (與 Project 類似但更簡潔) --- */
+.course-card {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border-left: 5px solid var(--secondary-color);
+}
+.course-card h3 { font-size: 1.1rem; color: var(--primary-color); }
+.course-meta { font-size: 0.8rem; color: #888; margin-bottom: 0.5rem; }
+
+/* 響應式微調 */
+@media (max-width: 768px) {
+    section { padding: 60px 0; }
+}
